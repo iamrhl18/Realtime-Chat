@@ -95,13 +95,14 @@ io.on('connection',(socket)=>{
 
 
 // errr handling 
-app.use((req,res)=>{
-    res.status(404).json({
-        success:false,
-        message:"Somthing went wrong , route not found 404",
-        error:err.message
+app.use((err, req, res, next) => {
+    console.error(err.stack);
+    res.status(500).json({
+        success: false,
+        message: "Server error",
+        error: err.message
     });
-})
+});
 
 app.use((err,req,res,next)=>{
     console.log(err.stack);
